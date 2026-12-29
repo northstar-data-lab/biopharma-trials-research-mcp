@@ -1,0 +1,7 @@
+{
+  "record-extracted": {
+    "eventTitle": "Clinical Trial / Scientific Paper Record Extracted",
+    "eventDescription": "Charged per normalized ClinicalTrials.gov v2 study or Crossref peer-reviewed paper record returned.",
+    "eventPriceUsd": 0.01
+  }
+}

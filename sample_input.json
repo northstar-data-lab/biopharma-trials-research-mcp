@@ -1,0 +1,12 @@
+{
+  "mode": "unified_drug_intel",
+  "condition": "obesity",
+  "intervention": "semaglutide",
+  "statuses": [
+    "RECRUITING"
+  ],
+  "fromYear": 2022,
+  "maxTrials": 3,
+  "maxPapers": 3,
+  "maxItems": 6
+}

@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "identifier",
+          "title",
+          "statusOrVenue",
+          "phaseOrCitations",
+          "sponsorOrAuthors",
+          "date",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "identifier": { "label": "NCT ID / DOI", "format": "text" },
+          "title": { "label": "Study / Paper Title", "format": "text" },
+          "statusOrVenue": { "label": "Status / Journal", "format": "text" },
+          "phaseOrCitations": { "label": "Phase / Citations", "format": "text" },
+          "sponsorOrAuthors": { "label": "Sponsor / Authors", "format": "text" },
+          "date": { "label": "Start / Pub Date", "format": "text" },
+          "url": { "label": "Source URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "title": "Biopharma Clinical Trials & Scientific Papers MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Biopharma Research Mode",
+      "type": "string",
+      "description": "Choose unified drug/indication intelligence (ClinicalTrials.gov v2 + Crossref papers), ClinicalTrials.gov v2 search only, or Crossref scientific papers DOI search only.",
+      "enum": [
+        "unified_drug_intel",
+        "clinical_trials_search",
+        "scientific_papers_doi"
+      ],
+      "enumTitles": [
+        "Unified Drug Intelligence (Clinical Trials + Top-Cited Papers)",
+        "ClinicalTrials.gov v2 Study Search Only",
+        "Crossref Peer-Reviewed Scientific Papers & Citations Only"
+      ],
+      "default": "unified_drug_intel",
+      "editor": "select"
+    },
+    "condition": {
+      "title": "Disease / Medical Condition",
+      "type": "string",
+      "description": "Target disease or indication (e.g., obesity, non-small cell lung cancer, Alzheimer disease, type 2 diabetes).",
+      "default": "obesity",
+      "prefill": "obesity",
+      "editor": "textfield"
+    },
+    "intervention": {
+      "title": "Drug / Therapeutic Intervention (Optional)",
+      "type": "string",
+      "description": "Target molecule, drug name, or modality (e.g., semaglutide, tirzepatide, pembrolizumab, CAR-T).",
+      "default": "semaglutide",
+      "prefill": "semaglutide",
+      "editor": "textfield"
+    },
+    "sponsor": {
+      "title": "Trial Sponsor / Biopharma Company (Optional)",
+      "type": "string",
+      "description": "Filter ClinicalTrials.gov studies by lead sponsor or collaborator (e.g., Novo Nordisk, Eli Lilly, Pfizer, Roche).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "paperQuery": {
+      "title": "Custom Scientific Paper Query (Optional)",
+      "type": "string",
+      "description": "Override query sent to Crossref DOI API. If left empty, automatically built from intervention + condition + sponsor.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "statuses": {
+      "title": "Clinical Trial Statuses Filter (Optional)",
+      "type": "array",
+      "description": "Optional ClinicalTrials.gov v2 overall statuses (e.g., RECRUITING, ACTIVE_NOT_RECRUITING, COMPLETED, NOT_YET_RECRUITING). Leave empty for all statuses.",
+      "editor": "stringList",
+      "prefill": [
+        "RECRUITING",
+        "ACTIVE_NOT_RECRUITING"
+      ]
+    },
+    "phases": {
+      "title": "Clinical Trial Phases Filter (Optional)",
+      "type": "array",
+      "description": "Optional trial phases to retain (e.g., PHASE1, PHASE2, PHASE3, PHASE4, EARLY_PHASE1). Leave empty for all phases.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "paperSort": {
+      "title": "Scientific Paper Sort Order (Crossref)",
+      "type": "string",
+      "description": "How to rank peer-reviewed publications returned from Crossref.",
+      "enum": [
+        "is-referenced-by-count",
+        "published",
+        "relevance"
+      ],
+      "enumTitles": [
+        "Most Cited First (is-referenced-by-count)",
+        "Most Recently Published First (published)",
+        "Best Query Relevance (relevance)"
+      ],
+      "default": "is-referenced-by-count",
+      "editor": "select"
+    },
+    "fromYear": {
+      "title": "Minimum Paper Publication Year (0 = All Years)",
+      "type": "integer",
+      "description": "Filter Crossref scientific papers published on or after Jan 1 of this year (set 0 for no lower bound).",
+      "default": 2020,
+      "minimum": 0,
+      "maximum": 2030,
+      "editor": "number"
+    },
+    "maxTrials": {
+      "title": "Max Clinical Trials to Fetch",
+      "type": "integer",
+      "description": "Maximum number of ClinicalTrials.gov v2 trials to collect per run.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number"
+    },
+    "maxPapers": {
+      "title": "Max Scientific Papers to Fetch",
+      "type": "integer",
+      "description": "Maximum number of Crossref scientific papers to collect per run.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number"
+    },
+    "maxItems": {
+      "title": "Maximum Total Records to Return",
+      "type": "integer",
+      "description": "Cap total Dataset records pushed to control Pay-Per-Event spend (0 = no cap).",
+      "default": 20,
+      "minimum": 0,
+      "maximum": 200,
+      "editor": "number"
+    }
+  }
+}

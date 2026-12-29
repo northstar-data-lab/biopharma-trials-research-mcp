@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Biopharma Clinical Trials & Scientific Papers MCP Output",
+  "description": "Normalized ClinicalTrials.gov v2 studies and Crossref peer-reviewed DOI papers plus run diagnostics.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Extracted Clinical Trials & Scientific Papers (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary & Diagnostics (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
